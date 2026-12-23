@@ -1,0 +1,10 @@
+{%- comment -%} The eight keys. `name` must differ if two figures are on the same page. {%- endcomment -%}
+<fieldset class="bits">
+  <legend>Bits per weight</legend>
+  <div class="bits__keys">
+    {%- for n in (1..8) %}
+    <label><input type="radio" name="bits{{ include.name }}" value="{{ n }}"{% if n == 3 %} checked{% endif %}><span>{{ n }}</span></label>
+    {%- endfor %}
+  </div>
+  <p class="bits__out" aria-live="polite">8 levels. The update is 10.7 times smaller than at 32 bits.</p>
+</fieldset>

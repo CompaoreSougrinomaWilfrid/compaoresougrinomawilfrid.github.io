@@ -1,0 +1,89 @@
+# ---------------------------------------------------------------------------
+# 1. Your details. This is the only block you need to edit.
+#    Leave a value empty ("") to hide the matching link on the site.
+# ---------------------------------------------------------------------------
+me:
+  name: "Wilfrid Compaoré"
+  full_name: "Sougrinoma Wilfrid Compaoré"
+  role: "PhD student in computer science"
+  affiliation: "Mohammed VI Polytechnic University (UM6P)"
+  affiliation_url: "https://um6p.ma"
+  place: "Benguerir, Morocco"
+  email: "Compaore.SOUGRINOMA-WILFRID@um6p.ma"
+
+  photo: ""              # "/assets/img/portrait.jpg" once the file is in assets/img/
+  cv_pdf: ""             # "/assets/cv-wilfrid-compaore.pdf" once the file is in assets/
+
+  github: "CompaoreSougrinomaWilfrid"
+  linkedin: "wilfrid-compaore-0975631a7"
+  scholar: ""            # the code after "user=" in your Google Scholar address
+  orcid: ""              # for example 0000-0002-1825-0097
+  arxiv: "https://arxiv.org/abs/2509.12814"
+
+# Visitor statistics without cookies: create a free account on goatcounter.com
+# and write its code here (for example "wilfrid"). Empty = no statistics.
+goatcounter: ""
+
+# ---------------------------------------------------------------------------
+# 2. The site
+# ---------------------------------------------------------------------------
+title: "Wilfrid Compaoré"
+tagline: "Energy-efficient federated learning"
+description: >-
+  Wilfrid Compaoré is a PhD student at UM6P, Morocco. He works on energy-efficient
+  federated learning for resource-constrained IoT devices.
+url: "https://compaoresougrinomawilfrid.github.io"
+baseurl: ""
+repository: "CompaoreSougrinomaWilfrid/compaoresougrinomawilfrid.github.io"
+branch: "main"
+lang: "en"
+timezone: "Africa/Casablanca"
+author: "Wilfrid Compaoré"
+
+# ---------------------------------------------------------------------------
+# 3. How Jekyll builds it. No need to touch this.
+# ---------------------------------------------------------------------------
+theme: null
+include: ["_pages"]
+exclude: ["README.md"]
+permalink: /blog/:title/
+future: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  news:
+    output: true
+    permalink: /news/:title/
+  digest:
+    output: true
+    permalink: /digest/:title/
+  projects:
+    output: true
+    permalink: /projects/:title/
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post", image: "/assets/img/share.png" }
+  - scope: { path: "", type: "news" }
+    values: { layout: "news", image: "/assets/img/share.png" }
+  - scope: { path: "", type: "digest" }
+    values: { layout: "digest", image: "/assets/img/share.png" }
+  - scope: { path: "", type: "projects" }
+    values: { layout: "project", image: "/assets/img/share.png" }
+  - scope: { path: "" }
+    values: { image: "/assets/img/share.png" }
+
+feed:
+  collections:
+    news:
+      path: /feed/news.xml
+    digest:
+      path: /feed/digest.xml
+
+kramdown:
+  input: GFM
+  toc_levels: 2..3

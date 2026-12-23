@@ -1,0 +1,26 @@
+{%- assign p = include.paper %}
+{%- assign level = include.level | default: 3 %}
+<article class="entry" id="{{ p.title | slugify }}">
+  <p class="entry__rail"><strong>{{ p.short }}</strong> {{ p.year }}</p>
+  <div class="entry__main">
+    <h{{ level }} class="entry__title">{% if p.arxiv != "" %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">{{ p.title }}</a>{% elsif p.doi != "" %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h{{ level }}>
+    <p class="entry__by">{% for a in p.authors %}{% if a contains "Compaor" %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. <em>{{ p.venue }}</em>, {{ p.year }}.</p>
+    <p>{{ p.summary }}</p>
+    <ul class="links">
+      {%- if p.arxiv != "" %}
+      <li><a href="https://arxiv.org/pdf/{{ p.arxiv }}">PDF</a></li>
+      <li><a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a></li>
+      {%- endif %}
+      {%- if p.doi != "" %}
+      <li><a href="https://doi.org/{{ p.doi }}">Publisher</a></li>
+      {%- endif %}
+      {%- if p.code != "" %}
+      <li><a href="{{ p.code }}">Code</a></li>
+      {%- endif %}
+      {%- if p.page != "" %}
+      <li><a href="{{ p.page | relative_url }}">Plain summary</a></li>
+      {%- endif %}
+      <li><details class="bib"><summary>BibTeX</summary><pre><code>{{ p.bibtex | strip | escape }}</code></pre></details></li>
+    </ul>
+  </div>
+</article>

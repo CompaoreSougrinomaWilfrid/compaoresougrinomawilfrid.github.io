@@ -1,0 +1,9 @@
+# The menu. Each block is a group; groups are separated by a wider gap.
+- - { title: "Research", url: "/research/" }
+  - { title: "Publications", url: "/publications/" }
+  - { title: "Projects", url: "/projects/" }
+- - { title: "News", url: "/news/" }
+  - { title: "Digest", url: "/digest/" }
+  - { title: "Blog", url: "/blog/" }
+- - { title: "CV", url: "/cv/" }
+  - { title: "Contact", url: "#contact" }

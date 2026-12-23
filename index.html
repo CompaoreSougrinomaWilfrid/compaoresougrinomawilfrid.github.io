@@ -1,0 +1,82 @@
+---
+layout: default
+quantizer: true
+---
+{%- assign paper = site.data.publications | first %}
+<div data-quantizer data-intro>
+  <div class="masthead">
+    <div class="wrap hero{% if site.me.photo != '' %} hero--photo{% endif %}">
+      <h1>How little energy does a small device need to learn?</h1>
+      <div class="hero__intro">
+        <p>I’m {{ site.me.name }}, a PhD student in computer science at <a href="{{ site.me.affiliation_url }}">{{ site.me.affiliation }}</a> in Benguerir, Morocco. I design federated learning methods for sensors and embedded boards that run on small batteries and talk over unreliable radio links.</p>
+        <p class="hero__links"><a class="btn" href="{{ paper.page | relative_url }}">Read about our PIMRC paper</a> <a href="{{ '/cv/' | relative_url }}">See my CV</a></p>
+      </div>
+      {% include quantizer-keys.html %}
+      {%- if site.me.photo != "" %}
+      <figure class="portrait"><img src="{{ site.me.photo | relative_url }}" alt="Portrait of {{ site.me.name }}" width="720" height="900"></figure>
+      {%- endif %}
+    </div>
+  </div>
+  {% include quantizer-edge.html %}
+  <div class="wrap legend">
+    <p>The <span class="ink-line">red line</span> is the model update a device computes. The <span class="ink-area">yellow edge</span> is what it sends once each value is rounded.{% if site.me.photo != "" %} My portrait is rounded to the same number of levels, up or down at random.{% endif %}</p>
+    <p>Fewer bits make a shorter radio message, but the fewest is not the best. In our PIMRC 2025 simulations, 8-bit training used less energy than 4-bit, and 75% less than training without quantization.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="work">
+    <div class="sec">
+      <h2>What I work on</h2>
+      <p class="first sec__main">Federated learning trains one model across many devices without collecting their data. Each device learns from what it has and sends back an update. That sounds light, until the device is a sensor running on a coin cell.</p>
+    </div>
+    <div class="topics">
+      <div>
+        {% include art-bits.html %}
+        <h3>Fewer bits</h3>
+        <p>How precisely should a device store and send its model? I look for the number of bits that costs the least energy for a given accuracy. It is not always the smallest one.</p>
+      </div>
+      <div>
+        {% include art-links.html %}
+        <h3>Links that drop messages</h3>
+        <p>Short radio packets get lost. I work on the transmit power, the error rate worth accepting, and what the server should do with the updates that do arrive.</p>
+      </div>
+      <div>
+        {% include art-devices.html %}
+        <h3>Devices that differ</h3>
+        <p>Boards differ in memory, speed and availability. I study knowledge distillation and partial participation as ways to let all of them contribute, and what can be proved about convergence.</p>
+      </div>
+    </div>
+    <p><a href="{{ '/research/' | relative_url }}">More about my research</a></p>
+  </section>
+
+  <section class="sec">
+    <h2>{% if site.data.publications.size > 1 %}Latest publication{% else %}Publication{% endif %}</h2>
+    <div class="sec__main sec__main--entry">
+      {% include publication.html paper=paper %}
+      {%- if site.data.publications.size > 1 %}
+      <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <div class="latest">
+    <section>
+      <h2>Research news</h2>
+      {%- assign items = site.news | sort: "date" | reverse %}
+      {% include short-list.html items=items max=3 %}
+      <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
+    </section>
+    <section>
+      <h2>Digest</h2>
+      {%- assign items = site.digest | sort: "date" | reverse %}
+      {% include short-list.html items=items max=3 empty="The first issue is on its way." %}
+      <p><a href="{{ '/digest/' | relative_url }}">All issues</a></p>
+    </section>
+    <section>
+      <h2>Blog</h2>
+      {% include short-list.html items=site.posts max=3 empty="The first post is on its way." %}
+      <p><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
+    </section>
+  </div>
+</div>

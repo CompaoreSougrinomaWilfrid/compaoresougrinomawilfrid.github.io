@@ -1,0 +1,14 @@
+---
+layout: page
+title: "Blog"
+permalink: /blog/
+description: "Longer posts by Wilfrid Compaoré, about his research and about other things."
+lead: "Longer posts, about my research and about other things."
+edge: 1
+---
+{%- if site.posts.size == 0 %}
+<p class="quiet">The first post is on its way. The RSS feed below will tell you when it is out.</p>
+{%- endif %}
+{%- for p in site.posts %}
+{% include row.html item=p %}
+{%- endfor %}

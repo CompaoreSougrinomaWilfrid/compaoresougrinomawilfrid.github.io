@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article>
+  <div class="masthead">
+    <div class="wrap">
+      <h1>{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="lead">{{ page.description }}</p>
+      {%- endif %}
+      <p class="facts"><span>Digest</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+    </div>
+  </div>
+  {% include edge.html shift=2 %}
+  <div class="wrap body body--text">
+    <div class="prose prose--digest">
+{{ content }}
+    </div>
+    {% include after.html back_url="/digest/" back_title="All issues" %}
+  </div>
+</article>

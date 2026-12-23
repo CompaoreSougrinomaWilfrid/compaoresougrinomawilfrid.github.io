@@ -1,0 +1,52 @@
+---
+layout: page
+title: "Curriculum vitae"
+permalink: /cv/
+description: "Education, research experience, publications and skills of Wilfrid Compaoré."
+lead: "PhD student in computer science at UM6P, working on adaptive, energy-efficient and communication-efficient federated learning for heterogeneous and resource-constrained IoT systems."
+edge: 0
+---
+{%- assign cv = site.data.cv %}
+<p class="print-only">{{ site.me.place }}. {{ site.me.email }}. {{ site.url | remove: "https://" }}</p>
+{%- if site.me.cv_pdf != "" %}
+<p class="cv__pdf"><a class="btn" href="{{ site.me.cv_pdf | relative_url }}">Download the PDF</a></p>
+{%- endif %}
+<section class="cv">
+  <h2>Education</h2>
+  {%- for e in cv.education %}
+  {% include cv-entry.html e=e %}
+  {%- endfor %}
+</section>
+<section class="cv">
+  <h2>Research experience</h2>
+  {%- for e in cv.research %}
+  {% include cv-entry.html e=e %}
+  {%- endfor %}
+</section>
+<section class="cv">
+  <h2>{% if site.data.publications.size > 1 %}Publications{% else %}Publication{% endif %}</h2>
+  {%- for p in site.data.publications %}
+  <article class="entry">
+    <p class="entry__rail">{{ p.year }}</p>
+    <div class="entry__main">
+      <h3 class="entry__title">{% if p.arxiv != "" %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+      <p class="entry__by">{% for a in p.authors %}{% if a contains "Compaor" %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. <em>{{ p.venue }}</em>.</p>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+<section class="cv">
+  <h2>Additional professional experience</h2>
+  {%- for e in cv.professional %}
+  {% include cv-entry.html e=e %}
+  {%- endfor %}
+</section>
+<section class="cv">
+  <h2>Technical skills</h2>
+  {%- for s in cv.skills %}
+  <div class="entry">
+    <p class="entry__rail">{{ s.name }}</p>
+    <div class="entry__main"><p>{{ s.list }}.</p></div>
+  </div>
+  {%- endfor %}
+</section>

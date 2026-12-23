@@ -1,0 +1,85 @@
+---
+layout: page
+title: "Research"
+permalink: /research/
+description: "Wilfrid Compaoré studies adaptive and energy-efficient federated learning for IoT devices: quantization, unreliable radio links, heterogeneous devices."
+lead: "My PhD is about adaptive and energy-efficient federated learning for the next generation of IoT systems. I work at UM6P’s College of Computing, supervised by Prof. El Mehdi Amhoud (UM6P) and Prof. Mohamad Assaad (CentraleSupélec)."
+edge: 2
+---
+<section class="round">
+  <h2>One round of federated learning, and where the energy goes</h2>
+  <ol class="round__steps">
+    <li>
+      <svg viewBox="0 0 280 168" aria-hidden="true">
+        <path class="i-line" d="M80 84H152V50H214M152 84V118H214M152 118V152H214"/>
+        <rect class="i-ink" x="24" y="56" width="56" height="56"/>
+        <path class="i-on-ink" d="M33 92C40 72 48 72 52 84S64 98 71 76"/>
+        <path class="i-off" d="M215 4h24v24h-24zM215 72h24v24h-24z"/>
+        <path class="i-dev" d="M215 38h24v24h-24zM215 106h24v24h-24zM215 140h24v24h-24z"/>
+      </svg>
+      <p>The server sends the current model to a few devices.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 280 168" aria-hidden="true">
+        <rect class="i-dev" x="65" y="9" width="150" height="150"/>
+        <path class="i-ink" d="M80 118h7v7h-7zM92 96h7v7h-7zM104 100h7v7h-7zM113 66h7v7h-7zM127 58h7v7h-7zM140 62h7v7h-7zM151 86h7v7h-7zM165 98h7v7h-7zM176 84h7v7h-7zM190 52h7v7h-7z"/>
+        <path class="i-true" d="M72 134C96 116 104 62 130 61S152 100 172 95S196 58 208 36"/>
+      </svg>
+      <p>Each device trains it on its own data. This costs computing energy.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 280 168" aria-hidden="true">
+        <path class="i-line" d="M130 84H280"/>
+        <rect class="i-box" x="10" y="24" width="120" height="120"/>
+        <path class="i-yellow" d="M11 25V112H34V84H52V56H83V84H106V112H129V25Z"/>
+        <path class="i-true" d="M11 118C34 112 44 48 68 48S104 122 129 114"/>
+        <path class="i-dev" d="M150 73h22v22h-22zM190 73h22v22h-22zM230 73h22v22h-22z"/>
+      </svg>
+      <p>It rounds its update to a few bits and sends it in short radio packets. This costs radio energy.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 280 168" aria-hidden="true">
+        <path class="i-line" d="M0 34H168V68H204M0 134H168V100H204"/>
+        <path class="i-line i-dash" d="M0 84H96"/>
+        <path class="i-dev" d="M44 23h22v22h-22zM104 23h22v22h-22zM44 123h22v22h-22zM104 123h22v22h-22z"/>
+        <path class="i-off i-dash" d="M96 73h22v22h-22z"/>
+        <rect class="i-ink" x="204" y="56" width="56" height="56"/>
+        <path class="i-on-ink" d="M213 90C220 74 228 74 232 85S244 96 251 78"/>
+      </svg>
+      <p>Some updates are lost. The server averages those that arrive, and the next round begins.</p>
+    </li>
+  </ol>
+  <p class="round__end">Every setting here has a price in joules: how many devices take part, how long they train, how many bits they send and with how much power. I look for the settings that reach a target accuracy for the least energy, and for methods that keep working when conditions change.</p>
+</section>
+
+<section class="sec">
+  <h2>Fewer bits</h2>
+  <div class="sec__main">
+    <p>Rounding a model to fewer bits makes each multiplication cheaper and each message shorter. It also adds noise, so training may need more rounds. Total energy depends on both effects, which is why the best precision has to be computed.</p>
+    <p>In our PIMRC 2025 paper, 8-bit training reached the target accuracy with less energy than 4-bit, 16-bit or unquantized training.</p>
+    <p><a href="{{ '/projects/energy-efficient-quantized-fl/' | relative_url }}">Read the plain summary of that paper</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Links that drop messages</h2>
+  <div class="sec__main">
+    <p>IoT radios send short packets, and with short packets some errors are unavoidable. The usual capacity formulas, which assume very long messages, hide this.</p>
+    <p>I use finite-blocklength theory to give each packet an explicit chance of failure. The transmit power, the error rate and the number of bits can then be chosen together, and the server can take losses into account when it averages.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Devices that differ</h2>
+  <div class="sec__main">
+    <p>A real network mixes boards with different memory and speed, and only some of them are available at a given moment. Plain averaging works best when every device trains the same model and is always available.</p>
+    <p>I study two ways out: knowledge distillation, where models learn from each other’s predictions, and partial participation, where only some devices take part in each round. For both, I want to know under what conditions training provably converges.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Tools</h2>
+  <div class="sec__main">
+    <p>Python and PyTorch for experiments, and Slurm to run them on a cluster. On the embedded side: C, FreeRTOS, embedded Linux, ESP32 and Raspberry Pi.</p>
+  </div>
+</section>

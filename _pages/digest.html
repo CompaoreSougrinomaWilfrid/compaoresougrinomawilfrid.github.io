@@ -1,0 +1,15 @@
+---
+layout: page
+title: "Digest"
+permalink: /digest/
+description: "Short reading notes on federated learning, embedded AI and other subjects, by Wilfrid Compaoré."
+lead: "Things worth reading, in a few lines each. Mostly federated learning and embedded AI, sometimes other subjects I care about."
+edge: 2
+---
+{%- assign list = site.digest | sort: "date" | reverse %}
+{%- if list.size == 0 %}
+<p class="quiet">The first issue is on its way. The RSS feed below will tell you when it is out.</p>
+{%- endif %}
+{%- for n in list %}
+{% include row.html item=n %}
+{%- endfor %}

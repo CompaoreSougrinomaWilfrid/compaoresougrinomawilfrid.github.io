@@ -1,0 +1,31 @@
+---
+layout: page
+title: "Projects"
+permalink: /projects/
+description: "Research and engineering projects by Wilfrid Compaoré: quantized federated learning for IoT, communication for microgrids."
+lead: "Research projects, and engineering work from before the PhD."
+edge: 2
+---
+{%- assign list = site.projects | sort: "order" %}
+{%- for p in list %}
+<article class="entry">
+  <p class="entry__rail">{{ p.period }}</p>
+  <div class="entry__main">
+    <h2 class="entry__title">{% if p.summary_only %}{{ p.title }}{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</h2>
+    {%- if p.where %}
+    <p class="entry__by">{{ p.where }}</p>
+    {%- endif %}
+    <p>{{ p.description }}</p>
+    {%- if p.links or p.summary_only != true %}
+    <ul class="links">
+      {%- unless p.summary_only %}
+      <li><a href="{{ p.url | relative_url }}">Read more</a></li>
+      {%- endunless %}
+      {%- for l in p.links %}
+      <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</article>
+{%- endfor %}

@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article>
+  <div class="masthead">
+    <div class="wrap">
+      <h1>{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="lead">{{ page.description }}</p>
+      {%- endif %}
+      <p class="facts"><span>{{ page.period }}</span>{% if page.status %} <span>{{ page.status }}</span>{% endif %}</p>
+    </div>
+  </div>
+  {% include edge.html shift=1 %}
+  <div class="wrap body body--text">
+    <div class="prose">
+{{ content }}
+    </div>
+    {% include after.html back_url="/projects/" back_title="All projects" %}
+  </div>
+</article>

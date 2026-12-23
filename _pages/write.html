@@ -1,0 +1,67 @@
+---
+layout: page
+title: "Publier"
+permalink: /write/
+lang: fr
+lead: "Page de travail pour Wilfrid. Elle n’est dans aucun menu, et seul le propriétaire du dépôt GitHub peut enregistrer une modification."
+noindex: true
+sitemap: false
+edge: 1
+---
+<form class="write" id="write" data-repo="{{ site.repository }}" data-branch="{{ site.branch }}">
+  <h2>Nouveau texte</h2>
+  <fieldset>
+    <legend>1. Rubrique</legend>
+    <label><input type="radio" name="kind" value="news" data-dir="_news" checked> Actu de recherche</label>
+    <label><input type="radio" name="kind" value="digest" data-dir="_digest"> Digest (toutes les 2 semaines)</label>
+    <label><input type="radio" name="kind" value="blog" data-dir="_posts"> Billet de blog (chaque mois)</label>
+  </fieldset>
+  <p><label for="write-title">2. Titre</label> <input id="write-title" type="text" autocomplete="off" required></p>
+  <fieldset>
+    <legend>3. Options</legend>
+    <label><input type="checkbox" data-line="lang: fr"> Texte en français</label>
+    <label><input type="checkbox" data-line="math: true"> Contient des équations, écrites entre $$ et $$</label>
+    <label><input type="checkbox" data-line="published: false   # delete this line to publish"> Brouillon, masqué sur le site</label>
+  </fieldset>
+  <p class="quiet">Le dépôt GitHub est public : un brouillon masqué sur le site y reste lisible. N’y mets rien de confidentiel, en particulier sur un article en cours d’évaluation.</p>
+  <p><button class="btn" type="submit">Ouvrir dans GitHub</button></p>
+  <p>GitHub s’ouvre avec le fichier déjà nommé et prérempli. Remplace le texte d’exemple, puis clique sur « Commit changes ». Le site est à jour une à deux minutes plus tard.</p>
+  <details>
+    <summary>GitHub affiche une page vide ?</summary>
+    <p>Crée le fichier à la main : dans le dépôt, « Add file », « Create new file », puis colle ce nom et ce contenu.</p>
+    <p>Nom : <code id="write-name"></code></p>
+    <pre><code id="write-text"></code></pre>
+    <p><button class="btn" type="button" id="write-copy">Copier le contenu</button></p>
+  </details>
+</form>
+
+{%- assign edit = "https://github.com/" | append: site.repository | append: "/edit/" | append: site.branch | append: "/" %}
+<section class="write">
+  <h2>Modifier</h2>
+  <ul class="points">
+    <li><a href="{{ edit }}_config.yml">Mes informations et mes liens</a> (photo, CV, Google Scholar, ORCID)</li>
+    <li><a href="{{ edit }}_data/publications.yml">Publications</a></li>
+    <li><a href="{{ edit }}_data/cv.yml">CV</a></li>
+    <li><a href="{{ edit }}index.html">Page d’accueil</a></li>
+    <li><a href="{{ edit }}_pages/research.html">Page Research</a></li>
+    {%- for d in site.projects %}
+    <li><a href="{{ edit }}{{ d.path }}">Projet : {{ d.title }}</a></li>
+    {%- endfor %}
+    {%- for d in site.posts %}
+    <li><a href="{{ edit }}{{ d.path }}">Blog : {{ d.title }}</a></li>
+    {%- endfor %}
+    {%- assign list = site.digest | sort: "date" | reverse %}
+    {%- for d in list %}
+    <li><a href="{{ edit }}{{ d.path }}">Digest : {{ d.title }}</a></li>
+    {%- endfor %}
+    {%- assign list = site.news | sort: "date" | reverse %}
+    {%- for d in list %}
+    <li><a href="{{ edit }}{{ d.path }}">Actu : {{ d.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<script type="text/plain" id="template-news">{% include templates/news.md %}</script>
+<script type="text/plain" id="template-digest">{% include templates/digest.md %}</script>
+<script type="text/plain" id="template-blog">{% include templates/blog.md %}</script>
+<script src="{{ '/assets/js/write.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

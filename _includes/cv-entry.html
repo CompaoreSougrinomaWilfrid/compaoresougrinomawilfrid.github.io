@@ -1,0 +1,15 @@
+{%- assign e = include.e %}
+<article class="entry">
+  <p class="entry__rail">{{ e.when }}</p>
+  <div class="entry__main">
+    <h3 class="entry__title">{{ e.what }}</h3>
+    <p class="entry__by">{{ e.where }}</p>
+    {%- if e.points %}
+    <ul class="points">
+      {%- for p in e.points %}
+      <li>{{ p }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</article>

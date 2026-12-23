@@ -1,0 +1,9 @@
+{%- if include.items.size == 0 %}
+<p class="quiet">{{ include.empty }}</p>
+{%- else %}
+<ul class="short">
+  {%- for d in include.items limit: include.max %}
+  <li><time datetime="{{ d.date | date: '%Y-%m-%d' }}">{% if d.when %}{{ d.when }}{% else %}{{ d.date | date: "%-d %b %Y" }}{% endif %}</time> <a href="{{ d.url | relative_url }}"{% if d.lang and d.lang != site.lang %} hreflang="{{ d.lang }}"{% endif %}>{{ d.title }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endif %}

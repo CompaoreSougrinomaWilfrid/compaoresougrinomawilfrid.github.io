@@ -1,0 +1,13 @@
+{%- comment -%} One line of the News, Digest and Blog lists. {%- endcomment -%}
+{%- assign d = include.item %}
+<article class="entry">
+  <p class="entry__rail"><time datetime="{{ d.date | date: '%Y-%m-%d' }}">{% if d.when %}{{ d.when }}{% else %}{{ d.date | date: "%-d %B %Y" }}{% endif %}</time></p>
+  <div class="entry__main">
+    <h2 class="entry__title"><a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% if d.lang and d.lang != site.lang %} <span class="tag">{% if d.lang == "fr" %}in French{% else %}{{ d.lang }}{% endif %}</span>{% endif %}</h2>
+    {%- if include.full %}
+    <div class="prose">{{ d.content }}</div>
+    {%- elsif d.description %}
+    <p>{{ d.description }}</p>
+    {%- endif %}
+  </div>
+</article>

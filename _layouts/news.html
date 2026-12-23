@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article>
+  <div class="masthead">
+    <div class="wrap">
+      <h1>{{ page.title }}</h1>
+      <p class="facts"><span>Research news</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.when %}{{ page.when }}{% else %}{{ page.date | date: "%-d %B %Y" }}{% endif %}</time></p>
+    </div>
+  </div>
+  {% include edge.html shift=0 %}
+  <div class="wrap body body--text">
+    <div class="prose">
+{{ content }}
+    </div>
+    {% include after.html back_url="/news/" back_title="All news" %}
+  </div>
+</article>

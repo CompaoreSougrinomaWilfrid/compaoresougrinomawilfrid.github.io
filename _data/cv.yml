@@ -1,0 +1,52 @@
+# The CV page. Each entry: when, what, where, and an optional list of points.
+education:
+  - when: "2024 to present"
+    what: "PhD in Computer Science"
+    where: "College of Computing, Mohammed VI Polytechnic University (UM6P), Benguerir, Morocco"
+    points:
+      - "Research area: adaptive and energy-efficient federated learning for next-generation IoT systems."
+      - "Supervisors: Prof. El Mehdi Amhoud and Prof. Mohamad Assaad."
+  - when: "2021 to 2024"
+    what: "Engineering Degree in Electrical Engineering"
+    where: "ENSEM, Hassan II University of Casablanca, Morocco"
+    points:
+      - "Specialization in embedded systems and telecommunications."
+  - when: "2019 to 2021"
+    what: "Preparatory Classes in Mathematics and Physics"
+    where: "CPGE Lycée Ibn Timiya, Marrakech, Morocco"
+
+research:
+  - when: "2024 to present"
+    what: "Doctoral Researcher, Federated Learning for IoT"
+    where: "College of Computing, UM6P, Morocco"
+    points:
+      - "Develop energy- and communication-efficient federated learning methods for heterogeneous, resource-constrained IoT devices."
+      - "Study device-specific quantization, partial participation, knowledge distillation, and convergence under wireless communication constraints."
+      - "Design reproducible learning experiments and analytical energy-latency models for embedded and wireless systems."
+  - when: "March to August 2024"
+    what: "Research Assistant, Federated Learning and IoT"
+    where: "College of Computing, UM6P, Morocco"
+    points:
+      - "Investigated performance improvements for federated learning on resource-constrained IoT devices."
+
+professional:
+  - when: "July to September 2023"
+    what: "Intern, Data Analysis and Communication Infrastructure"
+    where: "Green Energy Park, Morocco"
+    points:
+      - "Designed a communication architecture for microgrids to support reliable and secure data exchange."
+  - when: "July to September 2022"
+    what: "Intern, Embedded Systems"
+    where: "ENSEM, Morocco"
+    points:
+      - "Studied embedded-systems outsourcing practices in the Moroccan automotive sector."
+
+skills:
+  - name: "Machine learning"
+    list: "Federated learning, distributed learning, knowledge distillation, model quantization, optimization, convergence analysis, computer vision"
+  - name: "Programming and computing"
+    list: "Python, PyTorch, C, Java, MATLAB, Linux, Git, Slurm, MySQL"
+  - name: "IoT and embedded systems"
+    list: "Embedded Linux, FreeRTOS, Raspberry Pi, ESP32, Arduino, VHDL"
+  - name: "Networks and telecommunications"
+    list: "Wireless and mobile networks, network protocols, network programming, finite-blocklength communications, antennas, fiber optics"
