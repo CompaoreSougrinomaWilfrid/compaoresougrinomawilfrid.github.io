@@ -1,0 +1,1 @@
+{%- assign p = include.paper %}{% for a in p.authors %}{% if a contains "Compaor" %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% unless p.authors.last contains "et al" %}.{% endunless %} <em>{{ p.venue | escape }}</em>, {{ p.year }}.

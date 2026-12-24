@@ -11,8 +11,8 @@ me:
   place: "Benguerir, Morocco"
   email: "Compaore.SOUGRINOMA-WILFRID@um6p.ma"
 
-  photo: ""              # "/assets/img/portrait.jpg" once the file is in assets/img/
-  cv_pdf: ""             # "/assets/cv-wilfrid-compaore.pdf" once the file is in assets/
+  # Photo: put a file named portrait.jpg in assets/img/. CV: put a file named cv.pdf in assets/.
+  # The site finds them by itself.
 
   github: "CompaoreSougrinomaWilfrid"
   linkedin: "wilfrid-compaore-0975631a7"
@@ -52,9 +52,10 @@ future: true
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-sitemap
 
 collections:
+  publications:
+    output: false
   news:
     output: true
     permalink: /news/:title/

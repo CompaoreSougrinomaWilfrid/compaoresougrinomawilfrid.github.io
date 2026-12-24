@@ -2,6 +2,7 @@
 <header class="bar">
   <div class="wrap bar__in">
     <a class="bar__name" href="{{ '/' | relative_url }}">{{ site.me.name }}</a>
+    <button class="pause" type="button" aria-pressed="false" aria-label="Pause the animation" title="Pause the animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause__on" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="pause__off" d="M3.5 1.5v13L14.5 8z"/></svg></button>
     <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Main">
       {%- for group in site.data.navigation %}

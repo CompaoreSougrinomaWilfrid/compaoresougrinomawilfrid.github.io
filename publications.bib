@@ -2,5 +2,5 @@
 layout: null
 sitemap: false
 ---
-{% for p in site.data.publications %}{{ p.bibtex }}
+{% assign papers = site.publications | where_exp: "p", "p.draft != true" | sort: "date" | reverse %}{% for p in papers %}{{ p.bibtex }}
 {% endfor %}

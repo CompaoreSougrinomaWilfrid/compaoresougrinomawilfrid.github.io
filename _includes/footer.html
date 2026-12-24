@@ -27,9 +27,7 @@
   </div>
 </footer>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
-{%- if page.quantizer %}
-<script src="{{ '/assets/js/quantizer.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
-{%- endif %}
+<script src="{{ '/assets/js/signal.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 {%- if page.math %}
 <script src="{{ '/assets/katex/katex.min.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/katex/auto-render.min.js' | relative_url }}" defer onload="renderMathInElement(document.getElementById('main'), {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]})"></script>

@@ -6,7 +6,7 @@ description: "Short reading notes on federated learning, embedded AI and other s
 lead: "Things worth reading, in a few lines each. Mostly federated learning and embedded AI, sometimes other subjects I care about."
 edge: 2
 ---
-{%- assign list = site.digest | sort: "date" | reverse %}
+{%- assign list = site.digest | where_exp: "d", "d.draft != true" | sort: "date" | reverse %}
 {%- if list.size == 0 %}
 <p class="quiet">The first issue is on its way. The RSS feed below will tell you when it is out.</p>
 {%- endif %}

@@ -8,8 +8,9 @@ edge: 0
 ---
 {%- assign cv = site.data.cv %}
 <p class="print-only">{{ site.me.place }}. {{ site.me.email }}. {{ site.url | remove: "https://" }}</p>
-{%- if site.me.cv_pdf != "" %}
-<p class="cv__pdf"><a class="btn" href="{{ site.me.cv_pdf | relative_url }}">Download the PDF</a></p>
+{%- assign pdf = site.static_files | where: "path", "/assets/cv.pdf" | first %}
+{%- if pdf %}
+<p class="cv__pdf"><a class="btn" href="{{ pdf.path | relative_url }}">Download the PDF</a></p>
 {%- endif %}
 <section class="cv">
   <h2>Education</h2>
@@ -24,13 +25,14 @@ edge: 0
   {%- endfor %}
 </section>
 <section class="cv">
-  <h2>{% if site.data.publications.size > 1 %}Publications{% else %}Publication{% endif %}</h2>
-  {%- for p in site.data.publications %}
+  {%- assign papers = site.publications | where_exp: "p", "p.draft != true" | sort: "date" | reverse %}
+  <h2>{% if papers.size > 1 %}Publications{% else %}Publication{% endif %}</h2>
+  {%- for p in papers %}
   <article class="entry">
     <p class="entry__rail">{{ p.year }}</p>
     <div class="entry__main">
-      <h3 class="entry__title">{% if p.arxiv != "" %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
-      <p class="entry__by">{% for a in p.authors %}{% if a contains "Compaor" %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. <em>{{ p.venue }}</em>.</p>
+      <h3 class="entry__title">{% if p.arxiv and p.arxiv != "" %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">{{ p.title | escape }}</a>{% else %}{{ p.title | escape }}{% endif %}</h3>
+      <p class="entry__by">{% include paper-by.html paper=p %}</p>
     </div>
   </article>
   {%- endfor %}

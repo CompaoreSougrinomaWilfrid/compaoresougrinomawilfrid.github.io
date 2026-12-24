@@ -1,0 +1,1 @@
+<li><span>{{ include.d.title | escape }}{% if include.d.draft %} <strong>(brouillon)</strong>{% endif %}</span> <a href="{{ include.url | default: include.d.url | relative_url }}">Voir</a> <a href="{{ edit }}{{ include.d.path }}">Modifier</a> <a href="{{ drop }}{{ include.d.path }}">Supprimer</a></li>

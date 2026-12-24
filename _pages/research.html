@@ -10,42 +10,19 @@ edge: 2
   <h2>One round of federated learning, and where the energy goes</h2>
   <ol class="round__steps">
     <li>
-      <svg viewBox="0 0 280 168" aria-hidden="true">
-        <path class="i-line" d="M80 84H152V50H214M152 84V118H214M152 118V152H214"/>
-        <rect class="i-ink" x="24" y="56" width="56" height="56"/>
-        <path class="i-on-ink" d="M33 92C40 72 48 72 52 84S64 98 71 76"/>
-        <path class="i-off" d="M215 4h24v24h-24zM215 72h24v24h-24z"/>
-        <path class="i-dev" d="M215 38h24v24h-24zM215 106h24v24h-24zM215 140h24v24h-24z"/>
-      </svg>
+      {% include step-1.html %}
       <p>The server sends the current model to a few devices.</p>
     </li>
     <li>
-      <svg viewBox="0 0 280 168" aria-hidden="true">
-        <rect class="i-dev" x="65" y="9" width="150" height="150"/>
-        <path class="i-ink" d="M80 118h7v7h-7zM92 96h7v7h-7zM104 100h7v7h-7zM113 66h7v7h-7zM127 58h7v7h-7zM140 62h7v7h-7zM151 86h7v7h-7zM165 98h7v7h-7zM176 84h7v7h-7zM190 52h7v7h-7z"/>
-        <path class="i-true" d="M72 134C96 116 104 62 130 61S152 100 172 95S196 58 208 36"/>
-      </svg>
+      {% include step-2.html %}
       <p>Each device trains it on its own data. This costs computing energy.</p>
     </li>
     <li>
-      <svg viewBox="0 0 280 168" aria-hidden="true">
-        <path class="i-line" d="M130 84H280"/>
-        <rect class="i-box" x="10" y="24" width="120" height="120"/>
-        <path class="i-yellow" d="M11 25V112H34V84H52V56H83V84H106V112H129V25Z"/>
-        <path class="i-true" d="M11 118C34 112 44 48 68 48S104 122 129 114"/>
-        <path class="i-dev" d="M150 73h22v22h-22zM190 73h22v22h-22zM230 73h22v22h-22z"/>
-      </svg>
+      {% include step-3.html %}
       <p>It rounds its update to a few bits and sends it in short radio packets. This costs radio energy.</p>
     </li>
     <li>
-      <svg viewBox="0 0 280 168" aria-hidden="true">
-        <path class="i-line" d="M0 34H168V68H204M0 134H168V100H204"/>
-        <path class="i-line i-dash" d="M0 84H96"/>
-        <path class="i-dev" d="M44 23h22v22h-22zM104 23h22v22h-22zM44 123h22v22h-22zM104 123h22v22h-22z"/>
-        <path class="i-off i-dash" d="M96 73h22v22h-22z"/>
-        <rect class="i-ink" x="204" y="56" width="56" height="56"/>
-        <path class="i-on-ink" d="M213 90C220 74 228 74 232 85S244 96 251 78"/>
-      </svg>
+      {% include step-4.html %}
       <p>Some updates are lost. The server averages those that arrive, and the next round begins.</p>
     </li>
   </ol>

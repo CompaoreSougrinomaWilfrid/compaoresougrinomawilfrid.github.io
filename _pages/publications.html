@@ -6,7 +6,8 @@ description: "Papers and preprints by Wilfrid Compaoré on energy-efficient fede
 lead: "Papers and preprints, newest first."
 edge: 1
 ---
-{%- for p in site.data.publications %}
-{% include publication.html paper=p level=2 %}
+{%- assign papers = site.publications | where_exp: "p", "p.draft != true" | sort: "date" | reverse %}
+{%- for p in papers %}
+{% include publication.html paper=p %}
 {%- endfor %}
 <p class="after"><a href="{{ '/publications.bib' | relative_url }}" download>Download everything as one .bib file</a></p>

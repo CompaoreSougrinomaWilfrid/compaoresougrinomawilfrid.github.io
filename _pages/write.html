@@ -3,63 +3,136 @@ layout: page
 title: "Publier"
 permalink: /write/
 lang: fr
-lead: "Page de travail pour Wilfrid. Elle n’est dans aucun menu, et seul le propriétaire du dépôt GitHub peut enregistrer une modification."
+lead: "Ta page de travail. Elle n’est dans aucun menu, et toi seul peux enregistrer une modification."
 noindex: true
 sitemap: false
 edge: 1
 ---
-<form class="write" id="write" data-repo="{{ site.repository }}" data-branch="{{ site.branch }}">
-  <h2>Nouveau texte</h2>
-  <fieldset>
-    <legend>1. Rubrique</legend>
-    <label><input type="radio" name="kind" value="news" data-dir="_news" checked> Actu de recherche</label>
-    <label><input type="radio" name="kind" value="digest" data-dir="_digest"> Digest (toutes les 2 semaines)</label>
-    <label><input type="radio" name="kind" value="blog" data-dir="_posts"> Billet de blog (chaque mois)</label>
-  </fieldset>
-  <p><label for="write-title">2. Titre</label> <input id="write-title" type="text" autocomplete="off" required></p>
-  <fieldset>
-    <legend>3. Options</legend>
-    <label><input type="checkbox" data-line="lang: fr"> Texte en français</label>
-    <label><input type="checkbox" data-line="math: true"> Contient des équations, écrites entre $$ et $$</label>
-    <label><input type="checkbox" data-line="published: false   # delete this line to publish"> Brouillon, masqué sur le site</label>
-  </fieldset>
-  <p class="quiet">Le dépôt GitHub est public : un brouillon masqué sur le site y reste lisible. N’y mets rien de confidentiel, en particulier sur un article en cours d’évaluation.</p>
-  <p><button class="btn" type="submit">Ouvrir dans GitHub</button></p>
-  <p>GitHub s’ouvre avec le fichier déjà nommé et prérempli. Remplace le texte d’exemple, puis clique sur « Commit changes ». Le site est à jour une à deux minutes plus tard.</p>
-  <details>
-    <summary>GitHub affiche une page vide ?</summary>
-    <p>Crée le fichier à la main : dans le dépôt, « Add file », « Create new file », puis colle ce nom et ce contenu.</p>
-    <p>Nom : <code id="write-name"></code></p>
-    <pre><code id="write-text"></code></pre>
-    <p><button class="btn" type="button" id="write-copy">Copier le contenu</button></p>
-  </details>
-</form>
+<div class="desk" id="desk" data-repo="{{ site.repository }}" data-branch="{{ site.branch }}" data-built="{{ site.time | date_to_xmlschema }}" data-site="{{ site.url }}{{ site.baseurl }}">
 
-{%- assign edit = "https://github.com/" | append: site.repository | append: "/edit/" | append: site.branch | append: "/" %}
-<section class="write">
-  <h2>Modifier</h2>
-  <ul class="points">
-    <li><a href="{{ edit }}_config.yml">Mes informations et mes liens</a> (photo, CV, Google Scholar, ORCID)</li>
-    <li><a href="{{ edit }}_data/publications.yml">Publications</a></li>
-    <li><a href="{{ edit }}_data/cv.yml">CV</a></li>
-    <li><a href="{{ edit }}index.html">Page d’accueil</a></li>
-    <li><a href="{{ edit }}_pages/research.html">Page Research</a></li>
-    {%- for d in site.projects %}
-    <li><a href="{{ edit }}{{ d.path }}">Projet : {{ d.title }}</a></li>
-    {%- endfor %}
-    {%- for d in site.posts %}
-    <li><a href="{{ edit }}{{ d.path }}">Blog : {{ d.title }}</a></li>
-    {%- endfor %}
-    {%- assign list = site.digest | sort: "date" | reverse %}
-    {%- for d in list %}
-    <li><a href="{{ edit }}{{ d.path }}">Digest : {{ d.title }}</a></li>
-    {%- endfor %}
-    {%- assign list = site.news | sort: "date" | reverse %}
-    {%- for d in list %}
-    <li><a href="{{ edit }}{{ d.path }}">Actu : {{ d.title }}</a></li>
-    {%- endfor %}
-  </ul>
+<p class="desk__state" id="state" aria-live="polite">Version en ligne : {{ site.time | date: "%d/%m/%Y à %H:%M" }}.</p>
+
+<div class="desk__tabs" role="tablist" aria-label="Que veux-tu faire ?">
+  <button type="button" role="tab" id="tab-texte" aria-controls="texte" aria-selected="true">Texte</button>
+  <button type="button" role="tab" id="tab-article" aria-controls="article" aria-selected="false" tabindex="-1">Publication</button>
+  <button type="button" role="tab" id="tab-image" aria-controls="image" aria-selected="false" tabindex="-1">Image</button>
+  <button type="button" role="tab" id="tab-corriger" aria-controls="corriger" aria-selected="false" tabindex="-1">Corriger</button>
+</div>
+
+<section id="texte" role="tabpanel" aria-labelledby="tab-texte">
+  <h2>Écrire une news, un digest ou un billet de blog</h2>
+  <form id="text-form">
+    <fieldset>
+      <legend>Rubrique</legend>
+      <label><input type="radio" name="kind" value="news" data-dir="_news" data-url="/news/" checked> News : un événement de ta recherche</label>
+      <label><input type="radio" name="kind" value="digest" data-dir="_digest" data-url="/digest/"> Digest : les articles que tu recommandes</label>
+      <label><input type="radio" name="kind" value="blog" data-dir="_posts" data-url="/blog/"> Blog : un texte plus long, sur un sujet de ton choix</label>
+    </fieldset>
+    <p><label for="text-title">Titre</label> <input id="text-title" type="text" autocomplete="off" required></p>
+    <fieldset>
+      <legend>Options</legend>
+      <label><input type="checkbox" data-line="draft: true   # delete this line when the text is ready"> Brouillon : la page existe, mais elle n’est listée nulle part</label>
+      <label><input type="checkbox" data-line="lang: fr"> Texte en français</label>
+      <label><input type="checkbox" data-line="math: true"> Contient des équations, écrites entre $$ et $$</label>
+    </fieldset>
+    <p><button class="btn" type="submit">Ouvrir dans GitHub</button></p>
+  </form>
+  <p>GitHub s’ouvre avec le fichier déjà nommé et prérempli. Remplace le texte d’exemple, vérifie avec l’onglet « Preview », puis clique sur « Commit changes ». La page sera ici : <a id="text-url" href="#"></a></p>
+  <p class="quiet">Le dépôt GitHub est public : un brouillon y reste lisible. N’y mets rien de confidentiel, en particulier sur un article en cours d’évaluation.</p>
+  <details>
+    <summary>GitHub affiche une page vide ?</summary>
+    <p>Dans le dépôt : « Add file », « Create new file ». Colle ce nom, puis ce contenu.</p>
+    <p><code id="text-name"></code></p>
+    <pre><code id="text-body"></code></pre>
+    <p><button class="btn" type="button" data-copy="text-body">Copier le contenu</button></p>
+  </details>
 </section>
+
+<section id="article" role="tabpanel" aria-labelledby="tab-article" hidden>
+  <h2>Ajouter un article ou un preprint</h2>
+  <form id="paper-form">
+    <p><label for="paper-bib">Colle le BibTeX</label>
+    <textarea id="paper-bib" rows="7" spellcheck="false" aria-describedby="paper-help"></textarea></p>
+    <p class="quiet" id="paper-help">Sur arXiv : « Export BibTeX Citation ». Sur IEEE Xplore : « Cite This », puis « BibTeX ». Les champs ci-dessous se remplissent tout seuls ; vérifie-les.</p>
+    <p><label for="paper-title">Titre</label> <input id="paper-title" type="text" required></p>
+    <p><label for="paper-authors">Auteurs, séparés par des virgules</label> <input id="paper-authors" type="text" required></p>
+    <p><label for="paper-venue">Conférence ou revue, nom complet</label> <input id="paper-venue" type="text"></p>
+    <p id="paper-known" class="desk__note" hidden>Un article de ce titre est déjà listé. S’il vient d’être accepté, <a href="#corriger">modifie sa fiche</a> au lieu d’en créer une deuxième.</p>
+    <div class="desk__row">
+      <p><label for="paper-short">Nom court</label> <input id="paper-short" type="text" placeholder="PIMRC"></p>
+      <p><label for="paper-year">Année</label> <input id="paper-year" type="text" inputmode="numeric" pattern="[0-9]{4}" required></p>
+      <p><label for="paper-arxiv">Numéro arXiv</label> <input id="paper-arxiv" type="text" placeholder="2509.12814"></p>
+      <p><label for="paper-doi">DOI</label> <input id="paper-doi" type="text" placeholder="10.1109/..."></p>
+    </div>
+    <p><label for="paper-summary">Résumé en une ou deux phrases, en anglais</label>
+    <textarea id="paper-summary" rows="3"></textarea></p>
+    <p class="desk__actions"><button class="btn" type="submit">Ouvrir dans GitHub</button> <button class="btn" type="button" id="paper-news">Préparer aussi la news</button></p>
+  </form>
+  <p>Après « Commit changes », l’article apparaît dans <a href="{{ '/publications/' | relative_url }}">Publications</a>, sur la page <a href="{{ '/cv/' | relative_url }}">CV</a> et dans le fichier .bib.</p>
+  <details>
+    <summary>Voir le fichier qui sera créé</summary>
+    <p><code id="paper-name"></code></p>
+    <pre><code id="paper-body"></code></pre>
+    <p><button class="btn" type="button" data-copy="paper-body">Copier le contenu</button></p>
+  </details>
+</section>
+
+<section id="image" role="tabpanel" aria-labelledby="tab-image" hidden>
+  <h2>Préparer une image</h2>
+  <p>L’image est réduite et renommée dans ton navigateur, sans être envoyée nulle part.</p>
+  <fieldset>
+    <legend>Utilisation</legend>
+    <label><input type="radio" name="use" value="text" checked> Dans un texte</label>
+    <label><input type="radio" name="use" value="portrait"> Photo de profil, sur l’accueil</label>
+  </fieldset>
+  <p><label for="image-file">1. Choisis l’image</label> <input id="image-file" type="file" accept="image/*"></p>
+  <p id="image-error" class="desk__note" role="alert" hidden>Ton navigateur ne sait pas lire ce format. Convertis l’image en JPEG ou en PNG, puis recommence.</p>
+  <div id="image-ready" hidden>
+    <p id="image-view"></p>
+    <p id="image-size"></p>
+    <p>2. <a class="btn" id="image-save" href="#image" download>Télécharger l’image prête</a></p>
+    <p>3. <a href="https://github.com/{{ site.repository }}/upload/{{ site.branch }}/assets/img">Ouvre le dossier des images sur GitHub</a>, dépose le fichier et clique sur « Commit changes ».</p>
+    <div id="image-text">
+      <p><label for="image-alt">4. Décris l’image, pour les personnes qui ne la voient pas</label> <input id="image-alt" type="text"></p>
+      <p><label for="image-caption">Légende affichée dessous, facultative</label> <input id="image-caption" type="text"></p>
+      <p>5. Colle cette ligne dans ton texte, avec une ligne vide avant et après :</p>
+      <pre><code id="image-line"></code></pre>
+      <p><button class="btn" type="button" data-copy="image-line">Copier la ligne</button></p>
+    </div>
+    <p id="image-portrait" hidden>C’est tout : la photo apparaîtra d’elle-même sur l’accueil. Garde le nom <code>portrait.jpg</code>.</p>
+  </div>
+</section>
+
+<section id="corriger" role="tabpanel" aria-labelledby="tab-corriger" hidden>
+  <h2>Corriger ou supprimer</h2>
+  {%- assign root = "https://github.com/" | append: site.repository %}
+  {%- assign edit = root | append: "/edit/" | append: site.branch | append: "/" %}
+  {%- assign drop = root | append: "/delete/" | append: site.branch | append: "/" %}
+  <h3>Mes informations</h3>
+  <ul class="desk__list">
+    <li><span>Mail, Google Scholar, ORCID, LinkedIn</span> <a href="{{ edit }}_config.yml">Modifier</a></li>
+    <li><span>CV en PDF : nomme le fichier <code>cv.pdf</code></span> <a href="{{ root }}/upload/{{ site.branch }}/assets">Déposer</a></li>
+    <li><span>Page CV</span> <a href="{{ '/cv/' | relative_url }}">Voir</a> <a href="{{ edit }}_data/cv.yml">Modifier</a></li>
+    <li><span>Accueil</span> <a href="{{ '/' | relative_url }}">Voir</a> <a href="{{ edit }}index.html">Modifier</a></li>
+    <li><span>Research</span> <a href="{{ '/research/' | relative_url }}">Voir</a> <a href="{{ edit }}_pages/research.html">Modifier</a></li>
+  </ul>
+  {%- assign posts = site.posts %}
+  {%- assign digest = site.digest | sort: "date" | reverse %}
+  {%- assign news = site.news | sort: "date" | reverse %}
+  {%- assign papers = site.publications | sort: "date" | reverse %}
+  {%- assign projects = site.projects | sort: "order" %}
+  <h3>Blog</h3>
+  <ul class="desk__list">{% for d in posts %}{% include desk-item.html d=d %}{% endfor %}</ul>
+  <h3>Digest</h3>
+  <ul class="desk__list">{% for d in digest %}{% include desk-item.html d=d %}{% endfor %}</ul>
+  <h3>News</h3>
+  <ul class="desk__list">{% for d in news %}{% include desk-item.html d=d %}{% endfor %}</ul>
+  <h3>Publications</h3>
+  <ul class="desk__list" id="papers">{% for d in papers %}{% include desk-item.html d=d url="/publications/" %}{% endfor %}</ul>
+  <h3>Projets</h3>
+  <ul class="desk__list">{% for d in projects %}{% include desk-item.html d=d %}{% endfor %}</ul>
+</section>
+</div>
 
 <script type="text/plain" id="template-news">{% include templates/news.md %}</script>
 <script type="text/plain" id="template-digest">{% include templates/digest.md %}</script>

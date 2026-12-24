@@ -1,81 +1,107 @@
 ---
 layout: default
-quantizer: true
 ---
-{%- assign paper = site.data.publications | first %}
-<div data-quantizer data-intro>
+{%- assign papers = site.publications | where_exp: "p", "p.draft != true" | sort: "date" | reverse %}
+{%- assign featured = site.publications | where: "arxiv", "2509.12814" | first | default: papers.first %}
+{%- assign photo = site.static_files | where: "path", "/assets/img/portrait.jpg" | first %}
+<div data-home>
   <div class="masthead">
-    <div class="wrap hero{% if site.me.photo != '' %} hero--photo{% endif %}">
+    <div class="wrap hero{% if photo %} hero--photo{% endif %}">
       <h1>How little energy does a small device need to learn?</h1>
       <div class="hero__intro">
         <p>I’m {{ site.me.name }}, a PhD student in computer science at <a href="{{ site.me.affiliation_url }}">{{ site.me.affiliation }}</a> in Benguerir, Morocco. I design federated learning methods for sensors and embedded boards that run on small batteries and talk over unreliable radio links.</p>
-        <p class="hero__links"><a class="btn" href="{{ paper.page | relative_url }}">Read about our PIMRC paper</a> <a href="{{ '/cv/' | relative_url }}">See my CV</a></p>
+        <p class="hero__links"><a class="btn" href="{{ featured.more | relative_url }}">Read about our PIMRC paper</a> <a href="{{ '/cv/' | relative_url }}">See my CV</a></p>
       </div>
       {% include quantizer-keys.html %}
-      {%- if site.me.photo != "" %}
-      <figure class="portrait"><img src="{{ site.me.photo | relative_url }}" alt="Portrait of {{ site.me.name }}" width="720" height="900"></figure>
+      {%- if photo %}
+      <figure class="portrait"><img src="{{ photo.path | relative_url }}" alt="Portrait of {{ site.me.name }}" width="720" height="900"></figure>
       {%- endif %}
     </div>
   </div>
   {% include quantizer-edge.html %}
   <div class="wrap legend">
-    <p>The <span class="ink-line">red line</span> is the model update a device computes. The <span class="ink-area">yellow edge</span> is what it sends once each value is rounded.{% if site.me.photo != "" %} My portrait is rounded to the same number of levels, up or down at random.{% endif %}</p>
-    <p>Fewer bits make a shorter radio message, but the fewest is not the best. In our PIMRC 2025 simulations, 8-bit training used less energy than 4-bit, and 75% less than training without quantization.</p>
+    <p>Each black square is a device, and the rings are its radio messages. The <span class="ink-line">red line</span> measures them along the edge. The <span class="ink-area">yellow edge</span> is the same measure once it is rounded.</p>
+    <p>Choose a number of bits and watch the steps change. Click or tap the yellow area to send a message of your own.{% if photo %} My portrait is rounded to the same number of levels, up or down at random.{% endif %}</p>
   </div>
 </div>
 
+<section class="work wrap">
+  <h2>What I work on</h2>
+  <p class="statement">Federated learning trains one model across many devices without collecting their data. Each device learns from what it has and sends back an update. That sounds light, until the device is a sensor running on a coin cell.</p>
+  <div class="topics">
+    <div>
+      {% include art-bits.html %}
+      <h3>Fewer bits</h3>
+      <p>How precisely should a device store and send its model? I look for the number of bits that costs the least energy for a given accuracy. It is not always the smallest one.</p>
+    </div>
+    <div>
+      {% include art-links.html %}
+      <h3>Links that drop messages</h3>
+      <p>Short radio packets get lost. I work on the transmit power, the error rate worth accepting, and what the server should do with the updates that do arrive.</p>
+    </div>
+    <div>
+      {% include art-devices.html %}
+      <h3>Devices that differ</h3>
+      <p>Boards differ in memory, speed and availability. I study knowledge distillation and partial participation as ways to let all of them contribute, and what can be proved about convergence.</p>
+    </div>
+  </div>
+  <p><a href="{{ '/research/' | relative_url }}">More about my research</a></p>
+</section>
+
+<section class="panel">
+  <div class="wrap panel__in">
+    <div class="panel__text">
+      <h2>Eight bits, a quarter of the energy</h2>
+      <p class="statement">One hundred simulated devices learn to read handwritten digits together. With 8 bits per weight, they reach 90% accuracy with 75% less energy than without quantization.</p>
+      <p>Fewer bits is not always better: in the same simulations, 4-bit training needed more energy than 8-bit.</p>
+      <div class="panel__paper">
+        <h3><a href="https://arxiv.org/abs/{{ featured.arxiv }}">{{ featured.title }}</a></h3>
+        <p>{% include paper-by.html paper=featured %}</p>
+        {% include paper-links.html paper=featured %}
+      </div>
+    </div>
+    <div class="panel__figure">
+      <div class="cells is-low" role="img" aria-label="A square of one hundred cells. Without quantization all of them are lit. With 8 bits, twenty-five stay lit.">
+        {%- for r in (0..9) %}{% for c in (0..9) %}{% assign v = 9 | minus: r %}{% assign m = c %}{% if v > c %}{% assign m = v %}{% endif %}<i style="--m:{{ m }}"{% if m > 4 %} class="off"{% endif %}></i>{% endfor %}{% endfor -%}
+      </div>
+      <div class="cells__keys">
+        <button type="button" data-low="0" aria-pressed="false">No quantization</button>
+        <button type="button" data-low="1" aria-pressed="true">8 bits</button>
+      </div>
+      <p>Each cell is 1% of the energy used without quantization.</p>
+    </div>
+  </div>
+</section>
+
 <div class="wrap">
-  <section class="work">
-    <div class="sec">
-      <h2>What I work on</h2>
-      <p class="first sec__main">Federated learning trains one model across many devices without collecting their data. Each device learns from what it has and sends back an update. That sounds light, until the device is a sensor running on a coin cell.</p>
-    </div>
-    <div class="topics">
-      <div>
-        {% include art-bits.html %}
-        <h3>Fewer bits</h3>
-        <p>How precisely should a device store and send its model? I look for the number of bits that costs the least energy for a given accuracy. It is not always the smallest one.</p>
-      </div>
-      <div>
-        {% include art-links.html %}
-        <h3>Links that drop messages</h3>
-        <p>Short radio packets get lost. I work on the transmit power, the error rate worth accepting, and what the server should do with the updates that do arrive.</p>
-      </div>
-      <div>
-        {% include art-devices.html %}
-        <h3>Devices that differ</h3>
-        <p>Boards differ in memory, speed and availability. I study knowledge distillation and partial participation as ways to let all of them contribute, and what can be proved about convergence.</p>
-      </div>
-    </div>
-    <p><a href="{{ '/research/' | relative_url }}">More about my research</a></p>
-  </section>
-
-  <section class="sec">
-    <h2>{% if site.data.publications.size > 1 %}Latest publication{% else %}Publication{% endif %}</h2>
-    <div class="sec__main sec__main--entry">
-      {% include publication.html paper=paper %}
-      {%- if site.data.publications.size > 1 %}
+  <div class="latest{% if papers.size > 1 %} latest--four{% endif %}">
+    {%- if papers.size > 1 %}
+    <section>
+      <h2>Publications</h2>
+      <ul class="short">
+        {%- for p in papers limit: 3 %}
+        <li><span class="short__when">{{ p.short }} {{ p.year }}</span> <a href="{% if p.arxiv and p.arxiv != '' %}https://arxiv.org/abs/{{ p.arxiv }}{% else %}{{ '/publications/' | relative_url }}{% endif %}">{{ p.title | escape }}</a></li>
+        {%- endfor %}
+      </ul>
       <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
-      {%- endif %}
-    </div>
-  </section>
-
-  <div class="latest">
+    </section>
+    {%- endif %}
     <section>
       <h2>Research news</h2>
-      {%- assign items = site.news | sort: "date" | reverse %}
+      {%- assign items = site.news | where_exp: "d", "d.draft != true" | sort: "date" | reverse %}
       {% include short-list.html items=items max=3 %}
       <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
     </section>
     <section>
       <h2>Digest</h2>
-      {%- assign items = site.digest | sort: "date" | reverse %}
+      {%- assign items = site.digest | where_exp: "d", "d.draft != true" | sort: "date" | reverse %}
       {% include short-list.html items=items max=3 empty="The first issue is on its way." %}
       <p><a href="{{ '/digest/' | relative_url }}">All issues</a></p>
     </section>
     <section>
       <h2>Blog</h2>
-      {% include short-list.html items=site.posts max=3 empty="The first post is on its way." %}
+      {%- assign items = site.posts | where_exp: "d", "d.draft != true" %}
+      {% include short-list.html items=items max=3 empty="The first post is on its way." %}
       <p><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
     </section>
   </div>

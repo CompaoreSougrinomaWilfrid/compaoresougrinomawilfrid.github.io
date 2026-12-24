@@ -1,0 +1,13 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}{% unless p.sitemap == false or p.noindex %}
+<url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+{%- endunless %}{% endfor %}
+{%- for c in site.collections %}{% if c.output %}{% for d in c.docs %}{% unless d.draft %}
+<url><loc>{{ d.url | absolute_url | xml_escape }}</loc>{% if d.date %}<lastmod>{{ d.date | date_to_xmlschema }}</lastmod>{% endif %}</url>
+{%- endunless %}{% endfor %}{% endif %}{% endfor %}
+</urlset>

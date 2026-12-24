@@ -6,7 +6,7 @@ description: "Papers, talks and milestones in Wilfrid Compaoré's research."
 lead: "Papers, talks and milestones."
 edge: 0
 ---
-{%- assign list = site.news | sort: "date" | reverse %}
+{%- assign list = site.news | where_exp: "d", "d.draft != true" | sort: "date" | reverse %}
 {%- for n in list %}
 {% include row.html item=n full=true %}
 {%- endfor %}

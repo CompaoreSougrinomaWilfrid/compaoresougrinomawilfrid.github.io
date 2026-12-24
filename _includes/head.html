@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
-{%- if page.noindex %}
+{%- if page.noindex or page.draft %}
 <meta name="robots" content="noindex">
 {%- endif %}
 {%- if page.url == "/" %}

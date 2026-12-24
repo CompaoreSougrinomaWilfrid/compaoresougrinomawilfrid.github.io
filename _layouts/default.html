@@ -5,6 +5,9 @@
 </head>
 <body>
 {% include bar.html %}
+{%- if page.draft %}
+<p class="draft">Draft. This page is not listed on the site yet.</p>
+{%- endif %}
 <main id="main">
 {{ content }}
 </main>
