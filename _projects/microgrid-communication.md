@@ -1,6 +1,6 @@
 ---
 title: "Communication architecture for microgrids"
-order: 2
+order: 4
 period: "July to September 2023"
 where: "Internship at Green Energy Park, Morocco"
 description: "Design of a communication architecture that lets a microgrid exchange data reliably and securely."

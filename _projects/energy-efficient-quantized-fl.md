@@ -1,6 +1,6 @@
 ---
 title: "Energy-efficient quantized federated learning"
-order: 1
+order: 3
 period: "2024 to 2025"
 status: "Published at IEEE PIMRC 2025"
 where: "College of Computing, UM6P, with Yaya Etiabi, El Mehdi Amhoud and Mohamad Assaad"
