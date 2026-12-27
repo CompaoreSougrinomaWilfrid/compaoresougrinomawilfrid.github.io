@@ -11,7 +11,7 @@ Source of <https://compaoresougrinomawilfrid.github.io>. GitHub Pages builds it 
 | CV | `_data/cv.yml` |
 | Menu | `_data/navigation.yml` |
 | Research page, other pages | `_pages/` |
-| Projects | `_projects/`, one file each |
+| Projects | `_projects/`, one file each. `order` sets the place in the list. For a live demonstration, copy `fl-factory.md`: `live` and `code` are the two links, `picture` is a file in `assets/img/` |
 | Research news | `_news/YYYY-MM-DD-title.md` |
 | Digest | `_digest/YYYY-MM-DD-title.md` |
 | Blog | `_posts/YYYY-MM-DD-title.md` |
