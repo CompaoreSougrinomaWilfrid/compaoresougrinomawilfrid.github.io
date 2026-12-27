@@ -310,6 +310,14 @@ pre code { font-size: 1em; }
 .demo__stage.is-live .edge { visibility: hidden; }
 
 .image img { width: 100%; }
+
+/* The picture of a demonstration, on its page and in the list of projects */
+.shot { display: block; margin-top: 1rem; }
+.shot img { display: block; width: 100%; height: auto; border: 2px solid var(--text); }
+.shot:hover img { outline: 3px solid var(--text); }
+.shot-row { padding-top: 2rem; }
+@media (prefers-color-scheme: dark) { .shot-row .btn { background: var(--yellow); color: var(--ink); } }
+.shot-row p { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.25rem; }
 .draft { background: var(--ink); color: var(--yellow); font: 400 1rem/1.5 var(--sans); padding: .6rem 1.25rem; text-align: center; }
 
 /* Progress while reading, in sixteen steps */
