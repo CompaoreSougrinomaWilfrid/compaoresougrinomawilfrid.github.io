@@ -13,6 +13,10 @@ layout: default
     </div>
   </div>
   {% include edge.html shift=1 %}
+  {%- if page.picture %}
+  <div class="wrap shot-row"><a class="shot" href="{{ page.live }}"><img src="{{ '/assets/img/' | append: page.picture | relative_url }}" alt="{{ page.picture_alt }}" width="{{ page.picture_width }}" height="{{ page.picture_height }}"></a>
+    <p><a class="btn" href="{{ page.live }}">Open the live page</a> <a href="{{ page.code }}">Code on GitHub</a></p></div>
+  {%- endif %}
   <div class="wrap body body--text">
     <div class="prose">
 {{ content }}
