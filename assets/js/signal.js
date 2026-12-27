@@ -48,7 +48,9 @@
       this.o.host.insertBefore(s.view, this.o.host.firstChild);
     }
     s.y = y; s.h = h; s.view.width = Math.max(1, Math.round(this.w * k)); s.view.height = Math.max(1, Math.round(h * k));
-    s.view.style.cssText = "top:" + y + "px;width:" + this.w + "px;height:" + h + "px" + (edge ? "" : ";image-rendering:pixelated;background:" + this.fill);
+    /* 100%, not a number of pixels: at 125% or 150% display scaling the page is 1264.67 px wide, and
+       a sheet of 1265 px would add a horizontal scroll bar. */
+    s.view.style.cssText = "top:" + y + "px;width:100%;height:" + h + "px" + (edge ? "" : ";image-rendering:pixelated;background:" + this.fill);
     s.pen.setTransform(s.view.width / this.w, 0, 0, s.view.height / h, 0, -y * s.view.height / h);
   };
 
