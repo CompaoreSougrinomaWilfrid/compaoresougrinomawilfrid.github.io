@@ -2,8 +2,8 @@
 layout: page
 title: "Projects"
 permalink: /projects/
-description: "Research and engineering projects by Wilfrid Compaoré: quantized federated learning for IoT, communication for microgrids."
-lead: "Research projects, and engineering work from before the PhD."
+description: "Projects by Wilfrid Compaoré: live demonstrations of federated learning, quantized federated learning for IoT, communication for microgrids."
+lead: "Demonstrations that run in the browser, research projects, and engineering work from before the PhD."
 edge: 2
 ---
 {%- assign list = site.projects | sort: "order" %}
@@ -16,6 +16,9 @@ edge: 2
     <p class="entry__by">{{ p.where }}</p>
     {%- endif %}
     <p>{{ p.description }}</p>
+    {%- if p.picture %}
+    <a class="shot" href="{{ p.live }}"><img src="{{ '/assets/img/' | append: p.picture | relative_url }}" alt="{{ p.picture_alt }}" width="{{ p.picture_width }}" height="{{ p.picture_height }}" loading="lazy"></a>
+    {%- endif %}
     {%- if p.links or p.summary_only != true %}
     <ul class="links">
       {%- unless p.summary_only %}
